@@ -1,0 +1,10 @@
+Achado,Valor,Origem,Interpretação
+Amostra de análise,"18,416 obs (2021–2025)",§5.1,Cortes transversais repetidos; exclui residentes no exterior e quem o questionário não pergunta sobre modalidade.
+Queda do trabalho remoto 2024→2025,"-5,51 p.p. [-7,75; -3,28], p = 1.5e-06",Tab. 2,Primeira ruptura da série. As transições 2022→2023 e 2023→2024 são nulas e funcionam como placebo interno.
+Queda ajustada por pós-estratificação,"-6,39 p.p.",Tab. 15,Reponderada às marginais de 2024. A composição amostral não explica a queda — o achado não é artefato do encolhimento de 33% da amostra de 2025.
+Efeito marginal médio ajustado,"-6,41 p.p.",Tab. 8,"Logit multinomial com controles. Maior que a diferença bruta: controlar composição amplia o efeito, não o reduz."
+Descompasso praticado versus desejado,"22,6% → 39,3%",Tab. 7,Fração praticando menos remoto do que deseja. Crescimento monotônico em cinco edições.
+Presencial como modelo ideal,"1,9% em 2025",§7.4,"Contra 20,8% que efetivamente o praticam."
+Intenção de saída sob retorno presencial,"75,8%",Tab. 12,Declaram que procurariam outro emprego se exigido retorno 100% presencial.
+Penalidade salarial do Nordeste,"-17,32%",Tab. 9,"Frente ao Sudeste, no trabalho presencial, com controles."
+Interação Nordeste × Remoto,"+14,03%",Tab. 9,"O trabalho remoto quase anula a penalidade territorial nordestina. Evidência de CONVERGÊNCIA, não de arbitragem geográfica."

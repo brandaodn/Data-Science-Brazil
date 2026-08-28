@@ -1,0 +1,9 @@
+variavel,versao,n,chi2,gl,p_valor,V,magnitude
+area_formacao,bruto,7691,384.94,8,3.1156218726414907e-78,0.224,pequeno
+area_formacao,sem churn,7452,9.37,7,0.22743372198972356,0.035,negligenciável
+genero,bruto,7792,2.8,1,0.0940085968430839,0.019,negligenciável
+genero,sem churn,7792,2.8,1,0.0940085968430839,0.019,negligenciável
+nivel_ensino,bruto,7818,8.21,5,0.14525945342075536,0.032,negligenciável
+nivel_ensino,sem churn,7818,8.21,5,0.14525945342075536,0.032,negligenciável
+setor,bruto,7827,65.23,20,1.0740200762603466e-06,0.091,negligenciável
+setor,sem churn,7751,62.1,18,9.330796617069525e-07,0.09,negligenciável
