@@ -1,0 +1,342 @@
+%Version 3.1 December 2024
+% See section 11 of the User Manual for version history
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                                                 %%
+%% Please do not use \input{...} to include other tex files.       %%
+%% Submit your LaTeX manuscript as one .tex document.              %%
+%%                                                                 %%
+%% All additional figures and files should be attached             %%
+%% separately and not embedded in the \TeX\ document itself.       %%
+%%                                                                 %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% Author-year (APA) reference style, usual in regional economics journals.
+%% Check the target journal's instructions; switch to sn-basic or
+%% sn-mathphys-ay if required.
+\documentclass[pdflatex,sn-apa]{sn-jnl}
+
+%%%% Standard Packages
+\usepackage{graphicx}%
+\usepackage{multirow}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{amsthm}%
+\usepackage{mathrsfs}%
+\usepackage[title]{appendix}%
+\usepackage{xcolor}%
+\usepackage{textcomp}%
+\usepackage{manyfoot}%
+\usepackage{booktabs}%
+%%%%
+
+\raggedbottom
+
+\begin{document}
+
+\title[Remote work and the regional wage penalty]{Remote Work and the Regional Wage Penalty: Evidence from Brazilian Data Professionals, 2021--2025}
+
+%%=============================================================%%
+%% Authors omitted for blind review. Fill in before submission.
+%%=============================================================%%
+\author*[1]{\fnm{First} \sur{Author}}\email{first.author@example.com}
+
+\author[1]{\fnm{Second} \sur{Author}}\email{second.author@example.com}
+
+\affil*[1]{\orgdiv{Department}, \orgname{Organization}, \orgaddress{\city{Rio de Janeiro}, \state{RJ}, \country{Brazil}}}
+
+\abstract{Remote work could weaken the link between pay and location by letting workers outside dominant economic centers access jobs based there. We test this in a setting where the potential gains are large: data professionals, among the most teleworkable occupations, in Brazil, a country with deep regional inequality. Using five annual waves of the \textit{State of Data Brazil} survey (2021--2025; 18,416 observations) and interval regression for bracketed wages, we find that the wage penalty for living in the Northeast relative to the Southeast falls from 17.2\% among on-site workers to 5.8\% among remote workers, for comparable profiles. This reduction is stable across all five waves, including 2025, when the share of fully remote work fell significantly, a decline not explained by changes in sample composition. The return to the office therefore affects regional pay gaps through the share of workers in remote work, not through the price of location within each arrangement. The result is robust to state-clustered inference, region-specific price trends, and selection on observables, which, if anything, attenuates the estimate. A decomposition shows that most of the Northeastern differential reflects differences in seniority, firm size, and experience, which remote work does not alter. We also document a growing mismatch between practiced and preferred arrangements and discuss implications for regional inequality and, more tentatively, for commuting demand.}
+
+\keywords{Remote work, Regional wage differentials, Territorial inequality, Interval regression, Commuting}
+
+%% JEL codes: check whether the target journal requires them.
+\pacs[JEL Classification]{J31, R23, R41, J81}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+According to the 2022 Demographic Census, 88.4\% of the employed population works in their municipality of residence. The complementary share corresponds to about 9.3 million people who commute daily to work in another municipality. Of this group, 1.3 million spend more than two hours a day commuting, approximately 700,000 of them in the Southeast Region \citep{ibge2025censo}. \citet{pereira2013tempo} document that this time is distributed regressively, with the lowest income quintile spending proportionally more than the other quintiles. These figures describe the urban context of this article: a structured demand for travel between home and work that conditions access to economic opportunities and varies systematically across space.
+
+During the Covid-19 pandemic, a hypothesis was formulated about the transformative potential of remote work. \citet{dingel2020many} constructed the first systematic measure of teleworkability by occupation, mapping which share of the workforce could, in principle, perform their duties remotely. Urban economics then developed spatial equilibrium models describing how the separation between workplace and residence would reorder regional wage premiums \citep{delventhal2022jue,brueckner2023spatial}. \citet{aksoy2023time} show that avoided commuting time is the main benefit reported by those who work remotely. The underlying hypothesis is that remote work would act as a mechanism for decoupling income from geographic location.
+
+In Brazil, this potential faces a ceiling set by infrastructure and occupational structure. \citet{goes2022teletrabalho} estimate that potentially teleworkable occupations are very unevenly distributed across the territory: the Southeast accounts for 57.4\% of the wage bill of potential telework, compared with 13.5\% in the Northeast and 3.1\% in the North. In a later study, the same authors show that, after controlling for individual characteristics, only the Southeast differs statistically from the North in the probability of holding a potentially remote occupation, indicating that what is geographically concentrated are the attributes that predict teleworkability---mainly schooling and formal employment---rather than the work arrangement itself \citep{goes2023condicionantes}. Brazilian remote work was never universal: from the outset, it was defined by occupation, income, and territory.
+
+Internationally, \citet{barrero2023evolution} document that remote work stabilized at a high level after 2021--2022, without continued growth. In Brazil, the Continuous National Household Sample Survey (PNAD Contínua) records 8.4\% of the employed population in remote work in 2022 and 7.9\% in 2024 \citep{ibge2025pnad}, and bus ridership in 2025 remained at 77.5\% of its pre-pandemic volume, with the sector itself identifying telework among the factors behind this structural decline \citep{ntu2025anuario}. The aggregate picture, however, leaves open the behavior of occupations with very high teleworkability, precisely those in which the dispute over work arrangements is most intense.
+
+Three gaps structure the question addressed in this article. The first concerns population: administrative and household sources capture the national level, not the segment of data and technology occupations, whose dynamics may diverge from the average. The second concerns design. The available Brazilian evidence estimates the telework wage premium and the location penalty separately, without estimating the interaction between them: \citet{costa2025telework}, in the most direct estimate available, find a premium of approximately 20.3\% for teleworkers and pay about 18.7\% lower outside state capitals, but do not estimate an interaction between work arrangement and territory, so the existing evidence does not establish whether remote work compresses or widens the regional differential. Studies documenting regional differentials in knowledge-intensive sectors, such as \citet{rodrigues2024wage} for the creative industry and \citet{oliveira2022profissionais} for information technology in the Northeast, do not break them down by work arrangement either. The third gap is disciplinary. The transport literature has long debated whether telework substitutes for, complements, or generates travel \citep{mokhtarian1991telecommuting,andreev2010review,zhu2012telecommuting}, and urban economics has documented the reallocation of residents away from dense city centers \citep{ramani2021donut}. These strands, however, rarely connect the work arrangement to the territorial structure of pay. We address this connection directly for wages; for commuting, which our data do not observe, we limit ourselves to drawing implications.
+
+Brazil and its data science labor market form a useful test case for a question of broader interest: whether remote work can act as a mechanism of regional convergence. The international evidence on the geography of remote work comes mostly from high-income countries, where regional income gaps are moderate \citep{althoff2022geography,delventhal2022jue,brueckner2023spatial}. Brazil combines persistent and large regional disparities with a strong concentration of skilled jobs in the Southeast \citep{goes2022teletrabalho,mesquita2023desigualdades}, so the potential gains from decoupling pay from location are larger, and the test is sharper. Data professionals, in turn, are among the occupations with the highest teleworkability \citep{dingel2020many}. If remote work does not compress regional pay gaps in this segment, it is unlikely to do so in occupations where remote work is less feasible; if it does, the magnitude observed here offers an upper benchmark for what remote work can achieve. The 2025 reversal adds a further element of general interest, as return-to-office policies spread across many countries after the pandemic.
+
+This article asks how much of the regional wage penalty remote work absorbs, and whether this changed when remote work receded. We make three contributions. First, we estimate the interaction between work arrangement and regional location that the Brazilian literature has so far estimated only as separate terms: the Northeastern wage penalty relative to the Southeast falls by about two-thirds among remote workers, from 17.2\% to 5.8\%. Second, we show that this reduction is stable across five waves, including the 2025 return-to-office shift, so the reversal affects regional pay gaps through the share of remote workers rather than through the price of location; the stability also argues against reading the result as a transient pandemic effect. Third, a decomposition shows the limits of this channel: most of the Northeastern differential reflects the territorial distribution of seniority, firm size, and experience, which work arrangements do not change. Along the way, we document the 2025 reversal itself, ruling out changes in sample composition as its cause, and the growing mismatch between practiced and preferred arrangements.
+
+The remainder of the article is organized as follows. Section~\ref{sec:methods} describes the data, harmonization, and estimation methods. Section~\ref{sec:results} first documents the 2025 reversal, which provides the variation used to test stability, and then presents the wage results, the decomposition, and the evidence on preferences and stated intentions. Section~\ref{sec:conclusions} concludes.
+
+\section{Materials and methods}\label{sec:methods}
+
+\subsection{Data source and sample}\label{sec:sample}
+
+The data come from the five annual waves of the \textit{State of Data Brazil} survey, conducted among Brazilian data science professionals between 2021 and 2025 \citep{datahackers2026sodb}. Each wave is published in the year following data collection; the years reported in this article therefore refer to the reference period of the responses, not to the publication date. The pooled dataset contains 20,921 responses. After excluding respondents living abroad and respondents from waves in which the work-arrangement question was not asked, the analytical sample comprises 18,416 observations.
+
+Three features of the survey design are relevant for interpreting the results. First, the sample is self-selected and non-probabilistic, consisting of respondents reached through the dissemination of the survey in the professional community's channels. Second, identifiers are not repeated across waves, so the data constitute repeated cross-sections rather than a panel. Variations observed across years therefore correspond to differences between annual cohorts, not to changes observed in the same individuals. Finally, the number of respondents falls from 4,719 in 2024 to 3,108 in 2025, a 34\% reduction whose influence on the results is examined in Section~\ref{sec:results}.
+
+\subsection{Harmonization across waves}\label{sec:harmonization}
+
+The survey instrument (questionnaire) changed over the five waves. In some cases, question codes were reused for variables with different meanings, which prevents these codes from being read directly as time series. Harmonization was based on an explicit record of correspondences between waves, accompanied by validation checks that halt processing whenever an expected variable is not found. This procedure reduces the risk that changes in the structure of the datasets are silently incorporated into the analysis.
+
+Two categories were introduced only in 2025: Specialist/Staff+, in the seniority variable, and Data Science/Artificial Intelligence, in the field of education. Changes of this kind can produce statistically significant differences between years without reflecting actual changes in the population. This effect was assessed for the field of education. Between 2024 and 2025, the test of independence yields $\chi^2 = 384.94$ (df = 8; Cram\'er's $V = 0.224$)\footnote{The chi-square ($\chi^2$) test assesses whether the distribution of fields of education differs between years beyond what would be expected if there were no relationship between these variables. The $p$-value indicates whether there is statistical evidence of such a difference, whereas Cram\'er's $V$ measures its strength, ranging from 0 (no association) to 1 (maximum association). The association observed in the raw data thus practically disappears once the categories affected by the change in the response options are removed, as shown by $p = 0.227$ and $V = 0.035$.} in the raw version. After removing the categories affected by the change in response options, the result becomes $\chi^2 = 9.37$ (df = 7; $p = 0.227$; $V = 0.035$). For this reason, the models use harmonized seniority. For the 2021 wave, specific correspondences were also needed for the sector and firm-size categories.
+
+The work arrangement is kept in four categories: on-site, fixed hybrid, flexible hybrid, and remote. The two hybrid arrangements are not pooled because they represent different ways of organizing commuting. In the fixed hybrid arrangement, in-office days are set in advance by the employer; in the flexible hybrid arrangement, the decision on when to go to the office is more decentralized. This distinction matters for the analysis of travel demand.
+
+\subsection{Testing the reversal}\label{sec:reversal}
+
+The hypothesis under analysis is specific: a reduction in the share of workers under a remote arrangement. A test of independence over the whole distribution of the four arrangements is therefore not used, since it could detect changes in categories unrelated to this hypothesis. Instead, a two-proportion test is applied to the remote category in each consecutive annual transition. Proportions are reported with Wilson intervals and differences with 95\% confidence intervals.
+
+\subsection{Composition control}\label{sec:composition}
+
+Two strategies were used to verify whether the reduction observed in 2025 could result from changes in sample composition. The first is post-stratification of the 2025 wave by iterative proportional fitting (raking) to the marginal distributions observed in 2024 for region, age group, harmonized seniority, and sector, comparing the observed decline before and after reweighting.
+
+The second strategy uses a multinomial logit of work arrangement as a function of year, region, and controls for seniority, job role, sector, firm size, educational attainment, employment contract type, years of experience in the field, and age. The model also includes the full set of year $\times$ region interactions.
+
+From this model, we compute the average marginal effects of the transition from 2024 to 2025 on the predicted probability of remote work. Predictions are obtained for each region and then aggregated. Effects are reported in percentage points rather than odds ratios, since the latter are not straightforward to interpret in a multinomial model with interactions.
+
+Uncertainty is estimated by a bootstrap with resampling by federative unit (state), in order to accommodate possible dependence among observations from the same state. We used 999 replications, with intervals defined by the 2.5th and 97.5th percentiles. With 27 state clusters of very unequal size, these intervals remain approximate, and we place more weight on the sign and magnitude of the effects than on the exact bounds. The joint significance of the year $\times$ region interactions is assessed with a likelihood-ratio test.
+
+\subsection{Wages as censored intervals}\label{sec:wage}
+
+Pay is reported in brackets rather than as a continuous value. Imputing the midpoint of each bracket would introduce a particularly problematic approximation in the top category, which corresponds to monthly salaries above BRL 40,001 and has no defined upper bound. The analysis therefore uses maximum likelihood interval regression, assuming a normal distribution for the logarithm of wages. Each observation contributes the probability that the latent wage lies within the reported bracket, while the top category is treated as right-censored.
+
+The specification includes region, work arrangement, year, the controls described in Section~\ref{sec:composition}, and the region $\times$ arrangement and arrangement $\times$ year interactions. Coefficients are reported as percentage effects on the conditional median, computed as $\exp(\beta) - 1$. The likelihood is maximized with its analytic gradient, and standard errors are clustered by state (sandwich estimator with a small-sample correction). To test whether the location penalty changed over time, we estimate an extended specification that adds region $\times$ year and region $\times$ remote $\times$ year interactions, which allows the on-site gap and the remote interaction to differ in each wave. Sensitivity to selection on unobservables is assessed with the coefficient-stability approach of \citet{oster2019unobservable}, applied to an ordinary least squares version of the model on the log of the bracket midpoint, since the method relies on the $R^2$.
+
+The estimator was validated on synthetic data generated from known parameters. The maximum recovery error was below 0.003, and the true parameters fell within their respective 95\% confidence intervals.
+
+The regional differential relative to the Southeast is further decomposed into a composition component, associated with differences in observable characteristics, and a returns component, associated with pay differences conditional on those characteristics. The decomposition uses the pooled interval regression. The total differential is the gap between the median predicted wage of each region and that of the Southeast, in percent. The composition component is the gap that remains when all regional terms---the region indicators and the region $\times$ arrangement interactions---are set to zero for the region's workers, so that they are evaluated at the Southeast's pay structure; the returns component is the difference between the total and the composition component. Because the medians of exponentiated predictions are not additive across covariates, we complement this with a linear decomposition of the gap in mean predicted log wages, $\Delta\bar{x}'\hat\beta$, grouped by covariate, which shows how much of the composition component comes from each set of characteristics, including the work arrangement. Uncertainty for all components is obtained from 999 bootstrap replications resampling states.
+
+\subsection{Mismatch and intention to change jobs}\label{sec:mismatch}
+
+In all waves, the survey records both the practiced work arrangement and the one the respondent considers ideal. The mismatch is defined as the ordinal difference between the two positions on the scale on-site (0), fixed hybrid (1), flexible hybrid (2), and remote (3). The analysis focuses on the share of individuals working in a less remote arrangement than the one they consider ideal.
+
+The 2024 and 2025 waves also ask how respondents would react to a requirement to return fully to the office. The options are to accept the return, to look for another job under a hybrid or remote arrangement, or to look for another fully remote job. The last two categories are combined into a single indicator of intention to change jobs.
+
+A logit model is estimated for this indicator as a function of the practiced work arrangement, region, year, and controls, and average marginal effects are reported by arrangement. Because the question has a different meaning for workers who are already fully on-site, we also estimate the model only among non-on-site workers, with fixed hybrid as the reference category and standard errors clustered by state. Regional variation is examined through marginal effects computed separately for each region.
+
+\section{Results and discussion}\label{sec:results}
+
+\subsection{The 2025 reversal in work arrangements}\label{sec:reversalres}
+
+The distribution of the four work arrangements remains relatively stable between 2022 and 2024 and shows a sharper change in 2025 (Fig.~\ref{fig:modalidade}). Remote work accounted for 56.8\% of responses in 2021, fell to 45.6\% in 2022, and remained close to that level in 2023 and 2024, at 46.3\% and 45.5\%, respectively. In 2025, the share dropped to 40.0\%. In the same year, on-site work reached 20.8\% and fixed hybrid work 19.9\%, both the highest values in the series, while flexible hybrid work stood at 19.4\%.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{Figures/fig1.png}
+\caption{Distribution of work arrangements, Brazil, 2021--2025}\label{fig:modalidade}
+\end{figure}
+
+The tests applied to the annual transitions help identify this change (Table~\ref{tab:direcional}). Between 2021 and 2022, the share of remote work fell by 11.19 percentage points (pp) (95\% CI [$-13.78$; $-8.61$]; $p < 10^{-16}$), a result consistent with the normalization observed after the peak of the pandemic. In the following two transitions, the differences were not statistically significant: $+0.66$~pp between 2022 and 2023 (95\% CI [$-1.50$; $+2.83$]; $p = 0.550$) and $-0.79$~pp between 2023 and 2024 (95\% CI [$-2.81$; $+1.23$]; $p = 0.443$). Between 2024 and 2025, by contrast, the decline was 5.51~pp (95\% CI [$-7.75$; $-3.28$]; $p = 1.5 \times 10^{-6}$).
+
+\begin{table}[htbp]
+\caption{Directional two-proportion test for the remote category, successive annual transitions, Brazil}\label{tab:direcional}
+\footnotesize
+\begin{tabular}{@{}lrrrrlr@{}}
+\toprule
+Transition & Initial $n$ & Final $n$ & Initial \% & Final \%
+  & $\Delta$ (pp) and 95\% CI & $p$ \\
+\midrule
+$2021 \rightarrow 2022$ & 2,324 & 3,618 & 56.8 & 45.6
+  & $-11.19$ $[-13.78;\, -8.61]$ & $< 10^{-16}$ \\
+$2022 \rightarrow 2023$ & 3,618 & 4,647 & 45.6 & 46.3
+  & $+0.66$ $[-1.50;\, +2.83]$   & $0.550$ \\
+$2023 \rightarrow 2024$ & 4,647 & 4,719 & 46.3 & 45.5
+  & $-0.79$ $[-2.81;\, +1.23]$   & $0.443$ \\
+$2024 \rightarrow 2025$ & 4,719 & 3,108 & 45.5 & 40.0
+  & $-5.51$ $[-7.75;\, -3.28]$   & $1.5 \times 10^{-6}$ \\
+\botrule
+\end{tabular}
+\end{table}
+
+The two transitions without statistically significant differences serve as an internal benchmark for the magnitude of the effect. With the sample sizes in Table~\ref{tab:direcional}, the test has 80\% power to detect differences of about 2.9 to 3.2 percentage points at the 5\% level. The absence of evidence of change in 2023 and 2024, followed by a decline of more than five percentage points in 2025, reinforces the interpretation of a break concentrated in the last year of the series.
+
+The 2025 reduction coincides with the 34\% drop in the number of respondents, making it necessary to assess whether the change could result from sample composition. Both strategies point in the same direction.
+
+Post-stratification was carried out on the subset with complete information on the four variables considered. In this group, the share of remote work goes from 48.67\% in 2024 to 42.33\% in 2025, a decline of 6.34~pp. When the 2025 sample is reweighted to the marginal distributions observed in 2024, the share goes from 42.33\% to 42.27\%, and the decline increases slightly, to 6.39~pp. Reweighting therefore accounts for only $-0.8$\% of the observed change.
+
+The multinomial model yields a similar result. Controlling for observed characteristics, the transition from 2024 to 2025 is associated with a 6.42~pp reduction in the predicted probability of remote work (95\% bootstrap CI [$-7.83$; $-3.69$]), in a sample of 14,504 complete observations (pseudo-$R^2 = 0.167$). The adjusted effect is thus slightly larger than the raw difference of 5.51~pp.
+
+The results do not indicate that the reduction in the number of respondents produced the reversal. On the contrary, the composition observed in 2025 tends to attenuate part of the estimated decline.
+
+An independent official source indicates a trend in the same direction. PNAD Contínua records remote work shares of 8.4\% in 2022, 8.2\% in 2023, and 7.9\% in 2024, out of a universe of 82.9 million employed persons \citep{ibge2025pnad}. This convergence is relevant because it combines a nationally representative probability survey with a self-selected sample of data professionals. It does not imply, however, that the levels are equivalent: the 7.9\% of the employed population and the approximately 40\% found among data professionals correspond to different populations.
+
+There is, however, an important difference in timing. While PNAD already records a decline between 2023 and 2024, the sector-specific series remains practically stable over that interval. One possibility is that occupations with high teleworkability, which include data-related activities \citep{dingel2020many}, maintained remote work for longer before retreating. Another is that the sector-specific survey is less sensitive to smaller variations. The available data do not allow us to distinguish definitively between these explanations. The safest conclusion is that the retreat observed among data professionals occurs after the trend recorded for the employed population as a whole.
+
+\subsection{Scope of regional heterogeneity in the reversal}\label{sec:heterogeneity}
+
+The regional results also call for caution. The 2025 reversal is clearly identified in the Southeast, with an average marginal effect of $-7.44$~pp (95\% CI [$-10.66$; $-3.68$]), and in the South, with $-5.03$~pp (95\% CI [$-10.54$; $-2.12$]). For the Northeast, the estimated effect is $-4.37$~pp, but the interval [$-8.75$; $+2.87$] includes zero ($p = 0.17$), as does the interval for the North/Center-West ($-4.58$~pp; [$-12.01$; $+2.38$]). The likelihood-ratio test for the year $\times$ region block yields $p = 0.048$, close to the conventional significance threshold.
+
+It is therefore possible to state that the reversal is well identified in the Southeast and the South. There is not enough evidence to claim that the intensity of the change differs across regions. The most robust territorial component of the results lies in the wage dimension, to which we now turn, rather than in a broad heterogeneity of the reversal across regions.
+
+\subsection{Rio de Janeiro and S\~ao Paulo}\label{sec:rjsp}
+
+The state-level analysis highlights Rio de Janeiro and S\~ao Paulo as relevant cases for the mobility discussion (Fig.~\ref{fig:uf}). In Rio de Janeiro, the share of remote work was 56.9\%, 51.2\%, 49.0\%, 52.6\%, and 43.3\% from 2021 to 2025. In S\~ao Paulo, the values were 55.0\%, 40.6\%, 40.1\%, 38.3\%, and 32.7\%. Rio de Janeiro showed higher shares than S\~ao Paulo in every year and also recorded the largest decline between 2024 and 2025, of 9.3~pp (95\% CI [$-17.21$; $-1.39$]; $p = 0.022$), while S\~ao Paulo showed a reduction of 5.58~pp (95\% CI [$-8.91$; $-2.25$]; $p = 0.0011$). In Minas Gerais, the decline was 6.44~pp ($p = 0.057$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{Figures/fig2.png}
+\caption{Share of fully remote work by region (A) and in the states of Rio de Janeiro and S\~ao Paulo (B), 2021--2025}\label{fig:uf}
+\end{figure}
+
+These two states contain the metropolitan areas with the longest commutes in the country: of the 1.3 million people who commute more than two hours a day, approximately 700,000 are in the Southeast \citep{ibge2025censo}. The retreat of remote work in these states therefore occurs where the time cost of commuting is likely to be high, although the survey does not allow us to measure that cost for the respondents themselves.
+
+The interpretation must nevertheless take into account the available unit of observation. The survey does not identify the municipality of residence, only the state. The results for Rio de Janeiro and S\~ao Paulo therefore do not allow direct inferences about the behavior of their respective metropolitan areas.
+
+\subsection{Remote work and the regional wage penalty}\label{sec:territory}
+
+The interval regression, estimated on 14,532 observations, yields the main territorial result of the study (Table~\ref{tab:intervalar}). Holding the other characteristics in the model constant, professionals living in the Northeast who work on-site earn 17.2\% less than those in the Southeast ($\beta = -0.188$; state-clustered SE = 0.034; $p < 0.001$). The interaction between the Northeast and remote work is positive, at 13.8\% ($\beta = 0.129$; SE = 0.035; $p < 0.001$). The corresponding interactions for the South and for the pooled North/Center-West group are small and not statistically significant.
+
+\begin{table}[htbp]
+\caption{Interval regression: territorial coefficients and region $\times$ work arrangement interactions}\label{tab:intervalar}
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Term & $\beta$ & SE (state) & $p$ & Effect (\%) \\
+\midrule
+Northeast (on-site)           & $-0.188$ & $0.034$ & $< 0.001$ & $-17.2$ \\
+South (on-site)               & $-0.023$ & $0.031$ & $0.45$ & $-2.3$ \\
+North/Center-West (on-site)   & $-0.016$ & $0.066$ & $0.81$ & $-1.6$ \\
+Remote (Southeast)            & $0.210$  & $0.018$ & $< 0.001$ & $+23.3$ \\
+\addlinespace
+Northeast $\times$ Remote         & $0.129$  & $0.035$ & $< 0.001$ & $+13.8$ \\
+South $\times$ Remote             & $0.002$  & $0.016$ & $0.90$ & $+0.2$ \\
+North/Center-West $\times$ Remote & $-0.021$ & $0.040$ & $0.60$ & $-2.1$ \\
+\botrule
+\end{tabular}
+\footnotetext{Reference categories: Southeast and on-site. $n = 14{,}532$. Standard errors clustered by state (26 clusters). Percentage effect on the conditional median, computed as $\exp(\beta) - 1$. The model also includes year, arrangement $\times$ year interactions, and controls for seniority, job role, sector, firm size, education, employment status, experience, and age.}
+\end{table}
+
+Combining the coefficients indicates that, among professionals working remotely, the differential associated with the Northeast falls from approximately 17.2\% to 5.8\% (95\% CI: 1.3\% to 10.0\%; $p = 0.012$). Remote work, therefore, does not eliminate the territorial gap, but substantially reduces its magnitude. The positive sign of the interaction is inconsistent with the hypothesis that remote work would deepen the wage advantage of the Southeast over the Northeast.
+
+The mechanism behind this partial convergence, however, cannot be identified with these data. Two readings are compatible with the estimates. In the first, remote work allows professionals living in the Northeast to be paid closer to a national rate for their profile, so that location matters less for pay. In the second, employers based in higher-wage regions hire remote workers in the Northeast at a discount relative to their Southeast pay scale but above local wages---a form of geographic arbitrage with partial pass-through. Both readings predict a positive interaction and a residual gap, which is what we observe. Distinguishing between them would require information on the employer's location, which the survey does not record. % [AUTHORS: if any wave identifies the employer's location or work for foreign firms, use it here.]
+We therefore interpret the result as evidence that the location penalty is smaller under remote work, without attributing it to a specific pay-setting mechanism.
+
+A further concern is selection: if Northeastern professionals with higher unobserved productivity sort into remote work, the interaction would overstate the reduction in the penalty. The observed controls suggest the opposite. In the least squares version of the model, the Northeast $\times$ remote interaction is 0.036 (SE 0.057; $R^2 = 0.14$) without individual controls and rises to 0.128 (SE 0.034; $R^2 = 0.72$) once seniority, job role, sector, firm size, education, employment status, experience, and age are added. Selection on observables therefore attenuates the interaction rather than inflating it. Under the proportional selection assumption of \citet{oster2019unobservable}, with $R_{\max} = 1.3\tilde{R}^2$, the bias-adjusted coefficient is 0.163, and explaining the interaction away would require selection on unobservables 3.7 times as strong as selection on observables and in the opposite direction ($\delta = -3.7$). This does not establish causality, but it makes positive selection of more productive workers into remote work an unlikely explanation for the result.
+
+This result is consistent with studies on the spatial effects of remote work, according to which a reduced need for proximity between home and job can alter the relationship between location and pay \citep{delventhal2022jue,brueckner2023spatial}. It also speaks to evidence of a redistribution of economic activity across regions associated with telework \citep{althoff2022geography}. In the Brazilian context, the result complements \citet{costa2025telework} by indicating that the premium associated with remote work may vary according to the worker's location.
+
+Wage convergence, however, does not imply productive deconcentration. Knowledge-intensive occupations remain concentrated in the areas around S\~ao Paulo and Rio de Janeiro \citep{mesquita2023desigualdades}, and the distribution of technological infrastructure also remains uneven \citep{memoria2024geografia}. Remote work may reduce part of the location penalty, but it does not, by itself, change the territorial distribution of skilled jobs.
+
+\subsection{Did the location penalty change with the 2025 reversal?}\label{sec:penaltytime}
+
+The estimates above pool the five waves. If the 2025 reversal reintroduced proximity as a condition for access to income, the location penalty itself could have widened in 2025, either for on-site workers or through a smaller remote interaction. The extended specification, which lets the Northeast gap and its interaction with remote work vary by year, shows no such change (Table~\ref{tab:penaltytime}). The on-site gap fluctuates between 12\% and 21\% across waves, the remote gap between 4\% and 7\%, and the interaction is positive in every wave and statistically significant from 2022 onward. In 2025, the on-site gap ($-17.4$\%) and the interaction ($+14.6$\%) are close to their 2022--2024 averages: the differences are 0.6, 0.2, and $-0.4$ log points for the on-site gap, the remote gap, and the interaction, respectively, none of them statistically significant ($p > 0.9$). A joint test of all Northeast $\times$ remote $\times$ year terms does not reject stability (state-clustered Wald $\chi^2 = 1.36$, df = 4, $p = 0.85$), nor does the likelihood-ratio test of the full block of region $\times$ year and region $\times$ remote $\times$ year terms against the baseline ($\chi^2 = 19.9$, df = 24, $p = 0.70$).
+
+\begin{table}[htbp]
+\caption{Northeast wage gap relative to the Southeast by wave and work arrangement (\%)}\label{tab:penaltytime}
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Wave & On-site gap & Remote gap & Interaction \\
+\midrule
+2021 & $-11.8$ [$-21.7$; $-0.6$] & $-6.7$ [$-19.4$; $8.0$] & $+5.8$ [$-11.3$; $26.1$] \\
+2022 & $-15.7$ [$-24.6$; $-5.9$] & $-4.3$ [$-9.4$; $1.0$]  & $+13.5$ [$0.5$; $28.3$] \\
+2023 & $-16.9$ [$-23.0$; $-10.3$] & $-5.9$ [$-12.5$; $1.2$] & $+13.2$ [$2.9$; $24.6$] \\
+2024 & $-21.1$ [$-27.0$; $-14.8$] & $-6.6$ [$-11.6$; $-1.2$] & $+18.5$ [$7.1$; $31.0$] \\
+2025 & $-17.4$ [$-28.5$; $-4.6$] & $-5.4$ [$-10.0$; $-0.6$] & $+14.6$ [$0.5$; $30.6$] \\
+\botrule
+\end{tabular}
+\footnotetext{Estimates from the interval regression extended with region $\times$ year and region $\times$ remote $\times$ year interactions; 95\% confidence intervals from state-clustered standard errors in brackets. The gaps are percentage differences in the conditional median wage relative to the Southeast within the same arrangement; the interaction is the percentage difference between the remote and the on-site gaps.}
+\end{table}
+
+The 2025 reversal, therefore, did not change the price of location within each work arrangement. Its consequence for regional pay inequality operates through a different channel: the share of workers in the arrangement where the penalty is smaller. The Northeast's share of remote workers fell less than the Southeast's in 2025, and the decline in the Northeast is not statistically significant (Section~\ref{sec:heterogeneity}), so this channel was weak in the period observed. A broader return to the office would act on regional pay gaps through this composition channel rather than by changing the location penalty itself.
+
+Two robustness checks bear on whether these estimates reflect nominal rather than real pay differences. Wages are reported in nominal brackets, and Brazil has no official spatial price index that would allow regional deflation. Region-specific price levels, however, enter the log wage as a regional constant and are absorbed by the region indicators; they do not affect the region $\times$ arrangement interaction, which compares remote and on-site workers within the same region. The interaction is therefore invariant to any time-constant regional deflator, while the level of the on-site gap is not and should be read as a nominal difference. Region-specific price trends over time are absorbed by adding region $\times$ year fixed effects to the baseline model, which leaves the Northeast $\times$ remote interaction essentially unchanged ($\beta = 0.129$; SE = 0.034; effect $+13.8$\%).
+
+\subsection{Decomposition of the regional differential}\label{sec:decomposition}
+
+Decomposing the wage differential relative to the Southeast allows this result to be qualified (Table~\ref{tab:decomposicao}). The totals in Table~\ref{tab:decomposicao} differ from the coefficients in Table~\ref{tab:intervalar} because they measure different quantities: the decomposition starts from the unconditional gap, pooling all work arrangements and characteristics, whereas Table~\ref{tab:intervalar} reports the conditional gap for on-site workers with equivalent observed profiles. The conditional Northeast coefficient ($-17.2$\%) is therefore smaller in absolute value than the unconditional gap ($-23.0$\%), as expected when part of the gap reflects composition. Only the Northeast has a gap that is statistically distinguishable from zero once the state-level uncertainty is taken into account. There, the 23.0\% differential consists of 14.2~pp of composition and 8.7~pp of returns, both with bootstrap intervals that exclude zero. In the South (7.1\%) and the North/Center-West (12.6\%), the intervals for the total gap and for each component include zero.
+
+\begin{table}[htbp]
+\caption{Decomposition of the regional wage differential relative to the Southeast into composition and returns components}\label{tab:decomposicao}
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Region & \multicolumn{1}{c}{\shortstack{Total\\differential (\%)}}
+       & \multicolumn{1}{c}{\shortstack{Composition\\(pp)}}
+       & \multicolumn{1}{c}{\shortstack{Returns\\(pp)}}
+       & \multicolumn{1}{c}{\shortstack{Returns\\(\% of total)}} \\
+\midrule
+South             & $-7.1$ [$-13.7$; $7.8$]   & $-2.1$ [$-7.6$; $8.4$]   & $-5.1$ [$-8.3$; $2.1$]  & 71.2 \\
+Northeast         & $-23.0$ [$-31.0$; $-8.7$] & $-14.2$ [$-20.8$; $-2.5$] & $-8.7$ [$-12.4$; $-3.5$] & 38.0 \\
+North/Center-West & $-12.6$ [$-29.9$; $10.8$] & $-9.0$ [$-21.6$; $5.7$]  & $-3.6$ [$-9.6$; $6.1$]  & 28.9 \\
+\botrule
+\end{tabular}
+\footnotetext{Total differential: gap between the median predicted wage of the region and that of the Southeast, in percent. Composition: gap when the region's regional terms (region indicator and region $\times$ arrangement interactions) are set to zero. Returns: total minus composition, in percentage points. 95\% intervals from 999 bootstrap replications resampling states in brackets.}
+\end{table}
+
+In the Northeast, therefore, most of the differential is associated with differences in observable characteristics rather than with different pay for equivalent profiles. This shifts the interpretation from a purely regional penalty toward differences in the composition of the workforce and of jobs. Even so, a returns component of 8.8~pp remains, corresponding to the part of the differential associated with the pay of observationally equivalent profiles.
+
+The linear decomposition of the mean log gap identifies which characteristics drive the composition component in the Northeast. Of the composition component ($-0.125$ log points), seniority accounts for $-0.069$ (55\%; 95\% CI [$-0.099$; $-0.011$]), the work arrangement for $-0.022$ (18\%; [$-0.032$; $-0.003$]), firm size for $-0.018$ (14\%; [$-0.025$; $-0.003$]), and experience in the field for $-0.011$ (9\%; [$-0.021$; $0.005$]); the remaining controls contribute little. The negative contribution of the work arrangement may seem surprising, given that remote work is more common in the Northeast (60\% of the pooled sample, against 46\% in the Southeast). It arises because the Northeast also has more on-site workers (23\% against 13\%) and far fewer hybrid workers (17\% against 41\%), and hybrid arrangements carry pay premiums over on-site work comparable to that of remote work (17\% for fixed hybrid, 26\% for flexible hybrid, and 23\% for remote). At Southeast prices, the Northeast's arrangement mix therefore lowers its average pay.
+
+The work arrangement thus operates on the regional differential through two channels: through returns, via the region $\times$ arrangement interaction, which reduces the Northeastern penalty among remote workers; and through composition, via the distribution of workers across arrangements. The remaining composition terms---seniority, firm size, and experience---reflect the territorial structure of skilled jobs, which changes more slowly. A reduction in remote work affects the regional differential on a shorter horizon than changes in productive structure, mainly by lowering the share of Northeastern workers who benefit from the smaller location penalty.
+
+\subsection{Mismatch between practiced and preferred arrangements}\label{sec:involuntary}
+
+The share of professionals working in a less remote arrangement than the one they consider ideal increases steadily over the series: 22.6\% in 2021, 28.6\% in 2022, 32.9\% in 2023, 33.5\% in 2024, and 39.3\% in 2025 (Fig.~\ref{fig:descompasso}). The increase occurs even in years when the practiced arrangement remains relatively stable, indicating a widening gap between practice and preference. In repeated cross-sections, this growth may reflect both changes in work experience and changes in the profile of survey respondents.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{Figures/fig3.png}
+\caption{Practiced versus desired work arrangement in 2025 (A) and share of professionals who work less remotely than they report wanting to, 2021--2025 (B)}\label{fig:descompasso}
+\end{figure}
+
+The gap is especially large among on-site workers. In 2025, 20.8\% of respondents work fully on-site, while only 1.9\% name this arrangement as ideal, a difference of 18.9~pp. The share stating a preference for fully on-site work is low enough to warrant caution: in a professional community that largely favors remote work, stating this preference may be subject to social desirability bias.
+
+The mismatch measures preferences, not trips. The survey records neither the number of days worked on-site nor commuting distance, time, or mode, and the ordinal measure treats all one-step gaps alike: a flexible hybrid worker who would prefer to be fully remote and an on-site worker who would prefer a fixed hybrid arrangement count equally, although the implied number of trips differs. The indicator therefore cannot be converted into travel volumes without additional assumptions. % [AUTHORS: optionally, translate the mismatch into commuting days per week under explicit assumptions (e.g., on-site = 5, fixed hybrid = 2--3, flexible hybrid = 1--2, remote = 0) and report a sensitivity range.]
+
+With this caveat, the result has a qualitative implication for commuting. A change in work arrangement can alter travel demand without any change in the location of residence or employment, and corporate return-to-office decisions can do so over a short horizon. Whether such changes translate into net additional travel is an empirical question: the transport literature documents that telework can substitute for commuting trips while generating other trips \citep{mokhtarian1991telecommuting,andreev2010review,zhu2012telecommuting}. Data professionals are also a very small share of the commuting population described in Section~\ref{sec:intro}, so the magnitudes reported here say nothing about aggregate commuting volumes; what they indicate is the direction of change in a segment where telework is most feasible.
+
+\subsection{Stated intention to change jobs}\label{sec:jobchange}
+
+Faced with a hypothetical scenario of a full return to the office, 71.6\% of respondents in 2025 state that they would look for another job. This is a stated intention in a questionnaire, not observed behavior. In 2024, this share was 74.9\%. The share varies sharply with the current arrangement: 36.5\% among on-site workers, 71.6\% among fixed hybrid workers, 77.5\% among flexible hybrid workers, and 92.3\% among remote workers (2024--2025 pooled, $n = 6{,}101$). The logit model with controls reproduces this gradient: relative to on-site work, the average marginal effects are $+29.0$~pp for fixed hybrid, $+33.4$~pp for flexible hybrid, and $+48.0$~pp for remote work.
+
+The comparison with on-site workers is partly mechanical, since a full return to the office changes little for those who are already on-site. We therefore re-estimate the model among non-on-site workers only ($n = 4{,}994$; base rate 84.6\%), with fixed hybrid as the reference and state-clustered standard errors. The gradient remains: remote workers are 17.6~pp more likely than fixed hybrid workers to state that they would leave (odds ratio 4.29; SE of the coefficient 0.13; $p < 0.001$), and flexible hybrid workers 3.8~pp more likely ($p = 0.011$). The year indicator is not significant ($p = 0.57$). The more flexibility a worker currently has, the more likely they are to say that they would leave if it were withdrawn.
+
+This association should be interpreted with caution. The result does not identify a causal effect of work arrangement on turnover, but it shows that the perceived cost of a return-to-office mandate varies with the worker's starting situation.
+
+In the restricted model, the marginal effect of remote relative to fixed hybrid work is lowest in the Southeast (16.1~pp) and higher in the South (21.1~pp) and the North/Center-West (21.8~pp), with the Northeast in between (17.7~pp). One possible interpretation is that denser local labor markets offer alternatives more easily, reducing the cost of complying with a mandate. The regional differences are modest, however, and since these are stated intentions rather than observed behavior, the results should not be interpreted as estimates of turnover. Experimental evidence on hybrid work nevertheless points to a relationship between flexibility and lower voluntary quits \citep{bloom2024hybrid}.
+
+\section{Conclusions}\label{sec:conclusions}
+
+The guiding question was how much of the regional wage penalty remote work absorbs, and whether this changed when remote work receded. Among on-site professionals, living in the Northeast is associated with 17.2\% lower pay than in the Southeast for equivalent profiles; among remote professionals, this penalty falls to about 5.8\%. This pattern holds in every wave and did not change in 2025, when the share of fully remote work fell significantly---a reversal that is real, dated, and not explained by changes in sample composition. The reversal reduced the share of workers in the arrangement where the penalty is smaller, without altering the penalty within each arrangement.
+
+The positive interaction indicates partial convergence. It is consistent both with remote workers being paid closer to a national rate for their profile and with partial geographic arbitrage by employers in higher-wage regions; without information on employer location, the data cannot separate the two. It is unlikely to reflect positive selection of more productive workers into remote work, since observed characteristics attenuate rather than inflate it. The decomposition, in turn, prevents this result from being read as a solution: about 62\% of the Northeastern differential is compositional, driven mainly by differences in seniority, firm size, and experience that reflect the territorial distribution of skilled jobs, which changes on a much longer horizon than work arrangements.
+
+The contribution this article aims to offer is specific and should be stated without overreach. It is not a demonstration that remote work reduces regional inequality in Brazil; the sample is sector-specific and self-selected and does not support such a generalization. Rather, it shows, in a segment of very high teleworkability and with a design that separates composition from returns, that the work arrangement and the location penalty interact, and that this interaction has an estimable sign and magnitude. The Brazilian literature had the two terms separately; what is added here is their interaction and evidence that it is stable over time. Because the setting combines large regional disparities with one of the most teleworkable occupational groups, the estimated interaction can serve as a reference point for other economies with high regional inequality: it indicates how much of a location penalty remote work can absorb under favorable conditions, and how much remains tied to the territorial structure of skilled jobs.
+
+A second, more tentative implication concerns commuting. Transport demand models typically derive commuting trips from residential and job location choices, both relatively stable; the work arrangement can change commuting without either of them moving, and it responds to corporate decisions on a horizon of months. The growing mismatch between practiced and preferred arrangements, which rose from 22.6\% to 39.3\%, suggests that a rising share of the commuting done by these professionals is not what they would choose. Because the survey observes preferences rather than trips, this is an implication to be tested with travel data, not a measured effect. Origin--destination surveys that record the work arrangement, and whether it is chosen or imposed, would allow this to be tested.
+
+Six limitations should be acknowledged. First, the sample is self-selected and non-probabilistic, which limits generalization to data professionals who follow community channels. Second, the design consists of repeated cross-sections, so variations compare annual cohorts rather than individual trajectories. Third, in the absence of randomization of the work arrangement, the estimated relationship between arrangement and pay is not causal in the strict sense: it remains possible that Northeastern professionals with higher unobserved productivity self-select into remote work, although selection on observables attenuates rather than inflates the interaction, and the coefficient-stability analysis indicates that unobservables would have to work strongly in the opposite direction to explain it away. Fourth, wages are nominal; the region $\times$ arrangement interaction is invariant to time-constant regional price differences and robust to region $\times$ year effects, but the level of the regional gap is not a real-wage gap. Fifth, the instrument observes neither the municipality of residence nor commuting behavior, so metropolitan and travel-demand inferences rely on territorial proxies and stated preferences. Finally, changes in codes and categories across waves were harmonized but remain a source of variability, even though the placebo tests attest to the stability of the main categories.
+
+An agenda capable of overcoming these limitations should link administrative data by occupation, using the Brazilian Classification of Occupations (CBO), with municipal origin--destination surveys, mapping how decisions on work arrangements in technology firms translate into travel demand by mode. Such a linkage would also allow the pay-setting mechanism behind the reduced location penalty to be examined, by relating the worker's region to the employer's location.
+
+\backmatter
+
+\bmhead{Acknowledgements}
+
+Omitted for review.
+
+\section*{Declarations}
+
+%% Fill in according to the target journal's requirements.
+\begin{itemize}
+\item \textbf{Funding:} [To be completed.]
+\item \textbf{Competing interests:} The authors declare no competing interests.
+\item \textbf{Ethics approval and consent to participate:} Not applicable. The study uses publicly available, anonymized secondary survey data.
+\item \textbf{Consent for publication:} Not applicable.
+\item \textbf{Data availability:} The \textit{State of Data Brazil} microdata are publicly available from Data Hackers.
+\item \textbf{Materials availability:} Not applicable.
+\item \textbf{Code availability:} [To be completed.]
+\item \textbf{Author contribution:} [To be completed.]
+\item \textbf{Use of artificial intelligence:} The authors used Grammarly and ChatGPT exclusively to improve the writing and language editing of the manuscript. Elicit was used as a support tool to identify studies related to the research question addressed in this work. The selection, analysis, and interpretation of sources, as well as all scientific and editorial decisions, were carried out by the authors, who take full responsibility for the content of the article.
+\end{itemize}
+
+
+\bibliography{references}
+
+\end{document}

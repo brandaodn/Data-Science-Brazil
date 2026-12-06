@@ -63,3 +63,15 @@ jupyter lab elisafrota.ipynb
 ```
 
 Todas as análises usam `SEED = 42`. O bootstrap territorial está configurado para desenvolvimento; para a versão final dos resultados, aumente o número de réplicas.
+
+---
+
+## Revisão para submissão (dez/2026)
+
+- `revisao/` — análises adicionais pedidas no parecer: erros-padrão clusterizados por UF,
+  interação região × modalidade × ano, decomposição com bootstrap por UF, efeitos fixos
+  região × ano, logit de intenção de saída entre não presenciais, bootstrap de 999 réplicas
+  do logit multinomial e sensibilidade à seleção (Oster, 2019). Ver `revisao/README.md`.
+- `resultados/tabelas/revisao_*.csv` — tabelas geradas por esses scripts.
+- `artigo/` — manuscrito em inglês no modelo Springer Nature (`sn-article.tex`).
+  Compilar com pdflatex → bibtex → pdflatex → pdflatex.
